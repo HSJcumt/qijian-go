@@ -1,11 +1,11 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 
 function Find-JavaTool([string] $Tool) {
     $taskRoot = Split-Path -Parent $PSScriptRoot
     $taskParent = Split-Path -Parent $taskRoot
     $taskCandidates = @()
-    if ($env:JAVA_HOME) { $taskCandidates += (Join-Path $env:JAVA_HOME "bin\$Tool.exe") }
     $taskCandidates += (Join-Path $taskRoot "runtime\bin\$Tool.exe")
+    if ($env:JAVA_HOME) { $taskCandidates += (Join-Path $env:JAVA_HOME "bin\$Tool.exe") }
     foreach ($taskBase in @((Join-Path $taskRoot '.tools'), (Join-Path $taskParent '.tools'))) {
         if (Test-Path -LiteralPath $taskBase) {
             foreach ($taskJdk in (Get-ChildItem -LiteralPath $taskBase -Directory)) {

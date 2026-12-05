@@ -25,7 +25,9 @@ foreach ($taskSide in $taskSides) {
     $taskZip = New-Object IO.Compression.ZipArchive($taskStream,[IO.Compression.ZipArchiveMode]::Create)
     try {
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($taskZip,$taskArtifact,"go-game-two-tier/dist/qijian-$taskSide.jar",[IO.Compression.CompressionLevel]::Fastest) | Out-Null
-        $taskPattern = '^(runtime/|README\.md$|run\.ps1$|scripts/runtime\.ps1$|start-local\.ps1$|stop-local\.ps1$|启动本机两端测试\.bat$|停止本机测试服务\.bat$)'
+        $taskReadme = Join-Path $taskRoot "docs/$taskSide.md"
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($taskZip, $taskReadme, "go-game-two-tier/README.md") | Out-Null
+        $taskPattern = '^(runtime/|run\.ps1$|scripts/runtime\.ps1$)'
         $taskRoots = @('runtime','scripts')
         if ($taskSide -eq 'client') { $taskPattern += '|^启动游戏\.bat$' }
         else {
